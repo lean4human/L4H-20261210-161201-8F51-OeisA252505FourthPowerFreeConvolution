@@ -24,6 +24,30 @@
           "value": "该恒等式用两个单位分数的表示数和一个约数和奇偶数列的狄利克雷逆，表示四次幂自由约数的个数。"
         }
       },
+      "review": {
+        "boundary_cases": "The index one is explicitly included. The unit fractions include equal denominators, in particular (2n,2n). The inverse is normalized at one and uses proper divisors for larger indices.",
+        "correspondence": {
+          "conclusion": "The target is the complete integer-valued equality of A252505 with the Dirichlet convolution of A018892 and A378214 at every positive index.",
+          "correspondence": "Each source count and inverse recursion is matched by the exact Lean clauses. The fixed upstream claim uses the identical mathematical definitions and formula. Both decoded language versions preserve all of these conditions.",
+          "definitions": "The manuscript expands the three linked OEIS sequences as the fourth-power-free divisor count, actual rational unit-fraction pairs and the integer Dirichlet inverse of divisor-sum parity. The frozen Lean definitions implement each expansion.",
+          "hypotheses": "The index is any positive integer, all divisors in the sums are positive, and both unit-fraction denominators are positive with the first at most the second.",
+          "reviewer": "site-review-H5smpu1zZu_8IbWF-zQ9UIOu3S23C3I4LHIqGBT6BcQ",
+          "scope": "The final conjectured formula and its CROSSREFS repeat form one independent problem. Other formulas in this snapshot are stated as assertions. The supporting counting bridges are established lemmas on the fixed result’s proof path.",
+          "source_statement": "A252505 FORMULA final line in the May 14, 2025 contribution reads a(n) = Sum_{d|n} A018892(d)*A378214(n/d). [Conjectured]. CROSSREFS repeats the same identity. The entry offset is one."
+        },
+        "dependencies": "The target imports Mathlib and defines all arithmetic functions locally. The inverse requires g(1) = 1, proved in the target. The prior-solution citation points to the full fixed result with exactly this domain, and the prepared solution invokes that declaration.",
+        "domains": "Natural numbers represent positive indices and divisors under 1 ≤ n. Rational division defines the unit-fraction equation and ceiling input. Integer values are used for counts, the remainder, the inverse and the convolution.",
+        "evidence": {
+          "audit_sha256": "13263ac84d3eaee1f59db36cb1f84ed2f5b8c449345f0192a4e9aeb2fac698d1",
+          "owner_pull_request": 1,
+          "proposal_sha256": "22f1dd5a08311a5dd5e5843a40ad352fb34dd3b05b852d5a451847de988bbc67"
+        },
+        "nonvacuity": "The domain contains one and every larger positive natural. The positive divisor finsets are nonempty and the rational-pair subtype is finite by the fixed counting bridge, with a diagonal witness for every positive index.",
+        "preparer": "site-publication-1ae39c662a95ad6a875da90b4c8dfce5bff0b3d4",
+        "reviewer": "site-review-H5smpu1zZu_8IbWF-zQ9UIOu3S23C3I4LHIqGBT6BcQ",
+        "source_sha256": "0f55a2518101a9c7833624248ff200960398549de2c07e0aeb5ea0fc20afa35b",
+        "target_digest": "1d831aa04332a41e769da82992c5e96750bd1904e1a8c29bc614f4621a6d49a4"
+      },
       "source": {
         "authors": [
           "Antti Karttunen"
@@ -34,7 +58,7 @@
         "revision": "1ae39c662a95ad6a875da90b4c8dfce5bff0b3d4",
         "sha256": "0f55a2518101a9c7833624248ff200960398549de2c07e0aeb5ea0fc20afa35b"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "1d831aa04332a41e769da82992c5e96750bd1904e1a8c29bc614f4621a6d49a4"
     }
   }
