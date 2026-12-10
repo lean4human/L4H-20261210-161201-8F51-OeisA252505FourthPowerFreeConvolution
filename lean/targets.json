@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-161201-8F51-OeisA252505FourthPowerFreeConvolution",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each positive integer $n$, let $a(n)$ be the number of positive divisors of $n$ that are divisible by no fourth power of a prime. Let $b(n)$ count the positive integer pairs $(x,y)$ with $x\\le y$ and\n$$\\frac1n=\\frac1x+\\frac1y$$\nin $\\mathbb Q$. The count includes the pair with $x=y$.\n\nWrite $\\tau(d)$ for the number of positive divisors of $d$, and define\n$$h(n)=\\sum_{d\\mid n}\\left\\lceil\\frac{\\tau(d)}2\\right\\rceil,\\qquad g(n)=h(n)\\bmod 2.$$\nLet $c$ be the integer-valued Dirichlet inverse of $g$. Equivalently, $c(1)=1$ and, for $n>1$,\n$$c(n)=-\\sum_{\\substack{d\\mid n\\\\d<n}} g(n/d)c(d).$$\n\nProve that for every positive integer $n$,\n$$a(n)=\\sum_{d\\mid n} b(d)c(n/d).$$",
+          "title": "The OEIS A252505 convolution conjecture for fourth-power-free divisors",
+          "value": "The identity expresses the count of fourth-power-free divisors through two-unit-fraction representations and the Dirichlet inverse of a divisor-sum parity sequence."
+        },
+        "zh": {
+          "statement": "对每个正整数 $n$，令 $a(n)$ 为 $n$ 的正约数中不被任何素数的四次幂整除的约数个数。令 $b(n)$ 为满足 $x\\le y$ 及\n$$\\frac1n=\\frac1x+\\frac1y$$\n的正整数对 $(x,y)$ 的个数。等式在 $\\mathbb Q$ 中成立，计数包含 $x=y$ 的情形。\n\n记 $\\tau(d)$ 为 $d$ 的正约数个数，并定义\n$$h(n)=\\sum_{d\\mid n}\\left\\lceil\\frac{\\tau(d)}2\\right\\rceil,\\qquad g(n)=h(n)\\bmod 2.$$\n令 $c$ 为 $g$ 的整数值狄利克雷逆。等价地，$c(1)=1$，且当 $n>1$ 时，\n$$c(n)=-\\sum_{\\substack{d\\mid n\\\\d<n}} g(n/d)c(d).$$\n\n证明对每个正整数 $n$ 都有\n$$a(n)=\\sum_{d\\mid n} b(d)c(n/d).$$",
+          "title": "OEIS A252505 四次幂自由约数的卷积猜想",
+          "value": "该恒等式用两个单位分数的表示数和一个约数和奇偶数列的狄利克雷逆，表示四次幂自由约数的个数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Antti Karttunen"
+        ],
+        "locator": "A252505, FORMULA, final line of Antti Karttunen’s May 14, 2025 contribution. It gives the convolution of A018892 and A378214 and marks it “[Conjectured]”.",
+        "path": "README.md",
+        "prior_credit": "Antti Karttunen contributed the conjectured convolution to OEIS A252505 on May 14, 2025. Trureturing’s fixed declaration proves the identity for all positive indices using the native divisor and unit-fraction counts and the Dirichlet inverse.",
+        "revision": "1ae39c662a95ad6a875da90b4c8dfce5bff0b3d4",
+        "sha256": "0f55a2518101a9c7833624248ff200960398549de2c07e0aeb5ea0fc20afa35b"
+      },
+      "state": "preparing",
+      "target_digest": "1d831aa04332a41e769da82992c5e96750bd1904e1a8c29bc614f4621a6d49a4"
+    }
+  }
 }
