@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each positive integer $n$, let $a(n)$ be the number of positive divisors of $n$ that are divisible by no fourth power of a prime.",
+      "id": "fourth-power-free-count",
+      "lean_fragment": "private def FourthPowerFree (d : ℕ) : Prop :=\n  ∀ p : ℕ, p.Prime → ¬ p ^ 4 ∣ d\n\nprivate noncomputable def a (n : ℕ) : ℤ := by\n  classical\n  exact ((n.divisors.filter (fun d => FourthPowerFree d)).card : ℤ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $b(n)$ count the positive integer pairs $(x,y)$ with $x\\le y$ and\n$$\\frac1n=\\frac1x+\\frac1y$$\nin $\\mathbb Q$. The count includes the pair with $x=y$.",
+      "id": "unit-fraction-count",
+      "lean_fragment": "private def UnitFractionPair (n : ℕ) (xy : ℕ × ℕ) : Prop :=\n  0 < xy.1 ∧ 0 < xy.2 ∧ xy.1 ≤ xy.2 ∧\n    (1 / (n : ℚ) = 1 / (xy.1 : ℚ) + 1 / (xy.2 : ℚ))\n\nprivate noncomputable def b (n : ℕ) : ℤ :=\n  (Nat.card {xy : ℕ × ℕ // UnitFractionPair n xy} : ℤ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $\\tau(d)$ for the number of positive divisors of $d$, and define\n$$h(n)=\\sum_{d\\mid n}\\left\\lceil\\frac{\\tau(d)}2\\right\\rceil,\\qquad g(n)=h(n)\\bmod 2.$$",
+      "id": "divisor-sum-ceiling",
+      "lean_fragment": "private def tau (n : ℕ) : ℕ := n.divisors.card\n\nprivate noncomputable def h (n : ℕ) : ℤ :=\n  ∑ d ∈ n.divisors, (⌈(tau d : ℚ) / 2⌉₊ : ℤ)\n\nprivate noncomputable def g (n : ℕ) : ℤ := h n % 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $c$ be the integer-valued Dirichlet inverse of $g$. Equivalently, $c(1)=1$ and, for $n>1$,\n$$c(n)=-\\sum_{\\substack{d\\mid n\\\\d<n}} g(n/d)c(d).$$",
+      "id": "dirichlet-inverse",
+      "lean_fragment": "private noncomputable def g (n : ℕ) : ℤ := h n % 2\n\nprivate theorem g_one : g 1 = 1 := by\n  have hc : ⌈(1 : ℚ) / 2⌉₊ = 1 := (Nat.ceil_eq_iff (by decide)).mpr (by norm_num)\n  norm_num [g, h, tau, hc]\n\nprivate noncomputable def gFunction : ArithmeticFunction ℤ :=\n  ⟨g, by simp [g, h]⟩\n\nprivate noncomputable def gOneInvertible : Invertible (gFunction 1) := by\n  have he : gFunction 1 = 1 := g_one\n  rw [he]\n  exact invertibleOne\n\nprivate noncomputable def c (n : ℕ) : ℤ :=\n  ArithmeticFunction.dirichletInverse gFunction gOneInvertible n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "All divisors in the sums are positive. The index runs over the positive integers, including $n=1$.",
+      "id": "positive-domain",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 ≤ n → a n = ∑ d ∈ n.divisors, b d * c (n / d)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that for every positive integer $n$,\n$$a(n)=\\sum_{d\\mid n} b(d)c(n/d).$$",
+      "id": "complete-convolution",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 ≤ n → a n = ∑ d ∈ n.divisors, b d * c (n / d)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-1ae39c662a95ad6a875da90b4c8dfce5bff0b3d4",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition uses the native counts, the rational ceiling, integer parity and the canonical integer Dirichlet inverse, and asks for the complete convolution at every positive index including one.",
+      "credit": "Antti Karttunen communicated the conjectured formula in OEIS A252505 on May 14, 2025, in a group of formulas credited to Sequence Machine. The fixed Trureturing declaration result proves the complete identity. The original contribution remains the source of the conjecture.",
+      "motivation": "The OEIS A252505 conjecture links the count of fourth-power-free divisors with two-unit-fraction representations and the Dirichlet inverse of a divisor-sum parity sequence.",
+      "statement": "For each positive integer $n$, let $a(n)$ be the number of positive divisors of $n$ that are divisible by no fourth power of a prime. Let $b(n)$ count the positive integer pairs $(x,y)$ with $x\\le y$ and\n$$\\frac1n=\\frac1x+\\frac1y$$\nin $\\mathbb Q$. The count includes the pair with $x=y$.\n\nWrite $\\tau(d)$ for the number of positive divisors of $d$, and define\n$$h(n)=\\sum_{d\\mid n}\\left\\lceil\\frac{\\tau(d)}2\\right\\rceil,\\qquad g(n)=h(n)\\bmod 2.$$\nLet $c$ be the integer-valued Dirichlet inverse of $g$. Equivalently, $c(1)=1$ and, for $n>1$,\n$$c(n)=-\\sum_{\\substack{d\\mid n\\\\d<n}} g(n/d)c(d).$$\n\nProve that for every positive integer $n$,\n$$a(n)=\\sum_{d\\mid n} b(d)c(n/d).$$",
+      "title": "The OEIS A252505 convolution conjecture for fourth-power-free divisors"
+    },
+    "zh": {
+      "contribution": "冻结命题直接采用正约数计数、正整数分母的有理数等式、向上取整、整数模二与狄利克雷逆，要求对包含一在内的全部正整数证明完整卷积。",
+      "credit": "Antti Karttunen 于 2025 年 5 月 14 日在 OEIS A252505 中补充并标为猜想，原文注明该组公式由 Sequence Machine 生成。Trureturing 固定提交中的 result 给出完整证明。原文猜想及后续证明分别归功。",
+      "motivation": "这一猜想将四次幂自由约数的计数与两个单位分数的表示数以及约数和奇偶数列的狄利克雷逆联系起来。",
+      "statement": "对每个正整数 $n$，令 $a(n)$ 为 $n$ 的正约数中不被任何素数的四次幂整除的约数个数。令 $b(n)$ 为满足 $x\\le y$ 及\n$$\\frac1n=\\frac1x+\\frac1y$$\n的正整数对 $(x,y)$ 的个数。等式在 $\\mathbb Q$ 中成立，计数包含 $x=y$ 的情形。\n\n记 $\\tau(d)$ 为 $d$ 的正约数个数，并定义\n$$h(n)=\\sum_{d\\mid n}\\left\\lceil\\frac{\\tau(d)}2\\right\\rceil,\\qquad g(n)=h(n)\\bmod 2.$$\n令 $c$ 为 $g$ 的整数值狄利克雷逆。等价地，$c(1)=1$，且当 $n>1$ 时，\n$$c(n)=-\\sum_{\\substack{d\\mid n\\\\d<n}} g(n/d)c(d).$$\n\n证明对每个正整数 $n$ 都有\n$$a(n)=\\sum_{d\\mid n} b(d)c(n/d).$$",
+      "title": "OEIS A252505 四次幂自由约数的卷积猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-161201-8F51-OeisA252505FourthPowerFreeConvolution",
+  "review_scope": {
+    "boundary_cases": "The index one is explicitly included. The unit fractions include equal denominators, in particular (2n,2n). The inverse is normalized at one and uses proper divisors for larger indices.",
+    "correspondence": {
+      "conclusion": "The target is the complete integer-valued equality of A252505 with the Dirichlet convolution of A018892 and A378214 at every positive index.",
+      "correspondence": "Each source count and inverse recursion is matched by the exact Lean clauses. The fixed upstream claim uses the identical mathematical definitions and formula. Both decoded language versions preserve all of these conditions.",
+      "definitions": "The manuscript expands the three linked OEIS sequences as the fourth-power-free divisor count, actual rational unit-fraction pairs and the integer Dirichlet inverse of divisor-sum parity. The frozen Lean definitions implement each expansion.",
+      "hypotheses": "The index is any positive integer, all divisors in the sums are positive, and both unit-fraction denominators are positive with the first at most the second.",
+      "reviewer": "site-review-H5smpu1zZu_8IbWF-zQ9UIOu3S23C3I4LHIqGBT6BcQ",
+      "scope": "The final conjectured formula and its CROSSREFS repeat form one independent problem. Other formulas in this snapshot are stated as assertions. The supporting counting bridges are established lemmas on the fixed result’s proof path.",
+      "source_statement": "A252505 FORMULA final line in the May 14, 2025 contribution reads a(n) = Sum_{d|n} A018892(d)*A378214(n/d). [Conjectured]. CROSSREFS repeats the same identity. The entry offset is one."
+    },
+    "dependencies": "The target imports Mathlib and defines all arithmetic functions locally. The inverse requires g(1) = 1, proved in the target. The prior-solution citation points to the full fixed result with exactly this domain, and the prepared solution invokes that declaration.",
+    "domains": "Natural numbers represent positive indices and divisors under 1 ≤ n. Rational division defines the unit-fraction equation and ceiling input. Integer values are used for counts, the remainder, the inverse and the convolution.",
+    "nonvacuity": "The domain contains one and every larger positive natural. The positive divisor finsets are nonempty and the rational-pair subtype is finite by the fixed counting bridge, with a diagonal witness for every positive index.",
+    "preparer": "site-publication-1ae39c662a95ad6a875da90b4c8dfce5bff0b3d4",
+    "reviewer": "site-review-H5smpu1zZu_8IbWF-zQ9UIOu3S23C3I4LHIqGBT6BcQ",
+    "source_sha256": "0f55a2518101a9c7833624248ff200960398549de2c07e0aeb5ea0fc20afa35b",
+    "target_digest": "1d831aa04332a41e769da82992c5e96750bd1904e1a8c29bc614f4621a6d49a4"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Antti Karttunen"
+    ],
+    "locator": "A252505, FORMULA, final line of Antti Karttunen’s May 14, 2025 contribution. It gives the convolution of A018892 and A378214 and marks it “[Conjectured]”.",
+    "path": "README.md",
+    "prior_credit": "Antti Karttunen contributed the conjectured convolution to OEIS A252505 on May 14, 2025. Trureturing’s fixed declaration proves the identity for all positive indices using the native divisor and unit-fraction counts and the Dirichlet inverse.",
+    "revision": "1ae39c662a95ad6a875da90b4c8dfce5bff0b3d4",
+    "sha256": "0f55a2518101a9c7833624248ff200960398549de2c07e0aeb5ea0fc20afa35b"
+  },
+  "source_digest": "0f55a2518101a9c7833624248ff200960398549de2c07e0aeb5ea0fc20afa35b",
+  "sources": {
+    "README.md": {
+      "sha256": "0f55a2518101a9c7833624248ff200960398549de2c07e0aeb5ea0fc20afa35b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Finset ArithmeticFunction\n\nprivate def FourthPowerFree (d : ℕ) : Prop :=\n  ∀ p : ℕ, p.Prime → ¬ p ^ 4 ∣ d\n\nprivate noncomputable def a (n : ℕ) : ℤ := by\n  classical\n  exact ((n.divisors.filter (fun d => FourthPowerFree d)).card : ℤ)\n\nprivate def UnitFractionPair (n : ℕ) (xy : ℕ × ℕ) : Prop :=\n  0 < xy.1 ∧ 0 < xy.2 ∧ xy.1 ≤ xy.2 ∧\n    (1 / (n : ℚ) = 1 / (xy.1 : ℚ) + 1 / (xy.2 : ℚ))\n\nprivate noncomputable def b (n : ℕ) : ℤ :=\n  (Nat.card {xy : ℕ × ℕ // UnitFractionPair n xy} : ℤ)\n\nprivate def tau (n : ℕ) : ℕ := n.divisors.card\n\nprivate noncomputable def h (n : ℕ) : ℤ :=\n  ∑ d ∈ n.divisors, (⌈(tau d : ℚ) / 2⌉₊ : ℤ)\n\nprivate noncomputable def g (n : ℕ) : ℤ := h n % 2\n\nprivate theorem g_one : g 1 = 1 := by\n  have hc : ⌈(1 : ℚ) / 2⌉₊ = 1 := (Nat.ceil_eq_iff (by decide)).mpr (by norm_num)\n  norm_num [g, h, tau, hc]\n\nprivate noncomputable def gFunction : ArithmeticFunction ℤ :=\n  ⟨g, by simp [g, h]⟩\n\nprivate noncomputable def gOneInvertible : Invertible (gFunction 1) := by\n  have he : gFunction 1 = 1 := g_one\n  rw [he]\n  exact invertibleOne\n\nprivate noncomputable def c (n : ℕ) : ℤ :=\n  ArithmeticFunction.dirichletInverse gFunction gOneInvertible n\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 ≤ n → a n = ∑ d ∈ n.divisors, b d * c (n / d)\n",
+    "state": "preparing",
+    "target_digest": "1d831aa04332a41e769da82992c5e96750bd1904e1a8c29bc614f4621a6d49a4"
+  },
+  "target_id": "proposition"
+}

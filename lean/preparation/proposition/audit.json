@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At n = 1 the sole divisor is 1 and satisfies the predicate. Exponent four is excluded, while exponents zero through three are allowed.",
+      "clause": "fourth-power-free-count",
+      "conclusion": "The integer a n is exactly the number of positive divisors having every prime exponent at most three.",
+      "definitions": "FourthPowerFree requires that no prime fourth power divide d. The filtered finset of positive divisors is counted and coerced to integers.",
+      "dependencies": "Mathlib Nat.divisors and the prime predicate express the native count. No multiplicativity assumption is imposed.",
+      "hypotheses": "The ambient index is positive, so each member of n.divisors is positive and divides n.",
+      "nonvacuity": "The divisor 1 satisfies the predicate for every positive n, and the finite divisor finset provides a genuine count.",
+      "quantifiers": "The outer index ranges over every positive natural n, and every prime p is tested for each divisor d.",
+      "scope_and_credit": "OEIS A252505 NAME, OFFSET, COMMENTS and EXAMPLE (HTML lines 131, 184, 200 and 304) specify this count. Upstream lines 38–44 use the identical definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The diagonal pair (2n,2n) is retained by the non-strict inequality. For n = 1, (2,2) is the only pair.",
+      "clause": "unit-fraction-count",
+      "conclusion": "The count b n is the integer count of pairs satisfying the exact rational equation, including equal denominators.",
+      "definitions": "UnitFractionPair states the rational equality 1/n = 1/x + 1/y using the rational type for all divisions. Nat.card counts precisely that subtype.",
+      "dependencies": "Mathlib rational arithmetic and Nat.card supply the definitions. Fixed upstream lines 87–90 and 158–163 establish the finite-count bridge.",
+      "hypotheses": "Both denominator inequalities and the ordering xy.1 ≤ xy.2 are explicit. The outer positive-index condition prevents division by zero at n.",
+      "nonvacuity": "For n positive the diagonal pair supplies a witness. Upstream unit_fraction_count identifies the subtype with a finite factor-pair finset.",
+      "quantifiers": "For each positive n, the subtype counts all pairs of natural numbers whose two denominators are positive and nondecreasing.",
+      "scope_and_credit": "A018892 is named in the original HTML line 286 and its expansion appears in archive lines 20–21 and 48–51. Upstream lines 46–52 count actual rational solutions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 1, tau 1 = 1, ceiling of 1/2 is 1 and h 1 = g 1 = 1.",
+      "clause": "divisor-sum-ceiling",
+      "conclusion": "h n is the sum of the rounded-up half-divisor counts, including the contribution of each divisor once, and g n is its parity.",
+      "definitions": "tau d is d.divisors.card. The summand is the natural ceiling of the rational value tau d / 2, coerced to integers, and g takes the integer remainder.",
+      "dependencies": "The rational cast precedes division, so there is no truncating natural-number division before applying the ceiling.",
+      "hypotheses": "Positive d have nonnegative divisor counts, so the natural ceiling agrees with the ordinary ceiling written in the manuscript.",
+      "nonvacuity": "Every positive n has the divisor 1, and the finite divisor sum is defined even when many other divisors occur.",
+      "quantifiers": "The divisor sum is taken over all positive divisors d of each positive integer n, with tau evaluated at d.",
+      "scope_and_credit": "Archive lines 22–25 expand A140773 and A369255, whose relation is named in the A378214 link title at HTML line 286. Fixed upstream lines 54–61 match.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 1 only the unit divisor occurs. The proper-divisor recursion uses d < n, and the zero-index convention never enters the final statement.",
+      "clause": "dirichlet-inverse",
+      "conclusion": "The inverse identity at positive indices gives c(1) = 1. For n > 1 its divisor-sum term d = n is c(n), so moving the proper-divisor terms gives the stated negative recursion.",
+      "definitions": "gFunction packages the integer-valued parity sequence with zero value at zero. c is its canonical Mathlib Dirichlet inverse.",
+      "dependencies": "The canonical ArithmeticFunction.dirichletInverse is used. The source archive lines 53–54 and 127–128 record its agreement with the independent recursion, also specified at upstream lines 82–85.",
+      "hypotheses": "g_one proves g 1 = 1, and gOneInvertible provides the required invertibility at one over the integers. No extra arithmetic hypothesis is imposed.",
+      "nonvacuity": "The normalization g 1 = 1 makes the inverse available over integers and the positive recursion determines its values without any additional existence assumption.",
+      "quantifiers": "The normalization is at index one, and the inverse recursion determines its integer values for every higher positive index.",
+      "scope_and_credit": "A378214 is identified in the original HTML line 286 as the Dirichlet inverse of A369255. The exact recurrence and integer codomain are preserved in upstream lines 63–85.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The boundary index n = 1 is explicitly included by 1 ≤ n. Index zero is outside the OEIS offset and the proposition.",
+      "clause": "positive-domain",
+      "conclusion": "The equality must hold at every positive index, independent of prime support, factorization size or multiplicativity.",
+      "definitions": "Nat.divisors is the positive divisor finset for a positive input and n / d is the exact natural quotient on that finset.",
+      "dependencies": "The definitions are total on natural numbers and the theorem uses their positive-domain values. Mathlib divisor membership ensures exact quotients.",
+      "hypotheses": "The sole index hypothesis is 1 ≤ n. The ingredient definitions supply the positivity of the divisors and unit-fraction denominators.",
+      "nonvacuity": "The hypothesis is inhabited, for example by n = 1. Every positive n has a nonempty divisor finset.",
+      "quantifiers": "The theorem universally quantifies over n : Nat with 1 ≤ n, exactly the positive integer indices in the source.",
+      "scope_and_credit": "OEIS OFFSET 1,2 in HTML line 184 and archive lines 30–32 fix this domain. Upstream claim at lines 79–80 has the same quantifier and hypothesis.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 1 the sum is b(1)c(1) = 1, and a(1) = 1. The instance is part of the universally quantified equality.",
+      "clause": "complete-convolution",
+      "conclusion": "The direction is exactly a(n) = sum over d dividing n of b(d)c(n/d), with both sides integer-valued. It is the full asserted identity.",
+      "definitions": "The left value is the fourth-power-free divisor count. Each right summand multiplies the unit-fraction count b(d) by the integer inverse value c(n/d).",
+      "dependencies": "The native a, b and c definitions are used without replacing any operand by an assumed formula. The independent fixed declaration result proves claim at upstream lines 605–632.",
+      "hypotheses": "The only external condition is the positive index. In particular the target assumes neither multiplicativity of b or g nor a restriction on prime exponents.",
+      "nonvacuity": "Positive indices such as 1 and 16 give meaningful divisor sums, and the equation asks for the full finite convolution at every such index.",
+      "quantifiers": "The equality is universally quantified over every positive natural n and sums once over each positive divisor d of n.",
+      "scope_and_credit": "The conjecture is the final formula in Antti Karttunen’s May 14, 2025 contribution, generated by Sequence Machine (HTML lines 266–286), repeated in CROSSREFS line 375. The later Trureturing result has full scope and is credited separately.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "22f1dd5a08311a5dd5e5843a40ad352fb34dd3b05b852d5a451847de988bbc67",
+  "repository": "lean4human/L4H-20261210-161201-8F51-OeisA252505FourthPowerFreeConvolution",
+  "reviewer_operation": "site-review-H5smpu1zZu_8IbWF-zQ9UIOu3S23C3I4LHIqGBT6BcQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I read the fixed A252505 HTML entry (NAME at line 131, OFFSET at line 184, FORMULA lines 255–288, CROSSREFS lines 364–375), the source archive Problem and Evidence, the complete relevant manuscript sections and the frozen Lean file. The only explicitly conjectured formula in the entry is the last formula of the May 14, 2025 contribution. Its repeat is the same proposition. All native count definitions, the rational order and equality, the divisor ceiling and parity, the integer inverse with its base and proper-divisor recursion, positivity and the full convolution are covered by the clauses. The fixed upstream claim and result have the same scope and direction. Both languages and their displayed formulas agree with the frozen manuscript. The original proposer/contributor and the later formal result have distinct literature roles. The related A369255 entry contains two different convolution claims with a different left-hand sequence.",
+  "source_digest": "0f55a2518101a9c7833624248ff200960398549de2c07e0aeb5ea0fc20afa35b",
+  "target_id": "proposition"
+}
